@@ -37,21 +37,14 @@ const { initializeApp, cert } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
 
-const serviceAccount = require("./judith-ai-ceeab-firebase-adminsdk-fbsvc-e00216851f.json");
-
+const serviceAccount = require(
+    process.env.RENDER
+        ? "/etc/secrets/judith-ai-ceeab-firebase-adminsdk-fbsvc-e00216851f.json"
+        : "./judith-ai-ceeab-firebase-adminsdk-fbsvc-e00216851f.json"
+);
 initializeApp({
     credential: cert(serviceAccount)
 });
-
-// const serviceAccount = {
-//     projectId: process.env.FIREBASE_PROJECT_ID,
-//     clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-//     privateKey: process.env.FIREBASE_PRIVATE_KEY
-// };
-
-// initializeApp({
-//     credential: cert(serviceAccount)
-// });
 
 const db = getFirestore();
 const adminAuth = getAuth();
@@ -80,20 +73,16 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Chat API
 app.post("/api/chat", upload.single("file"), async (req, res) => {
-    console.log("Received message:", req.body.message);
-console.log("Received file:", req.file);
 
 let extractedText = "";
 
 try {
     if (req.file && req.file.mimetype.startsWith("image/")) {
-        console.log("Image file detected:", req.file.originalname);
     } else if (req.file) {
         const parsed = await officeparser.parseOffice(req.file.path);
 
         extractedText = await parsed.to("text");
 
-        console.log("Extracted file text:", extractedText);
     }
 } catch (error) {
     deleteUploadedFile(req.file);
@@ -123,14 +112,10 @@ try {
         const decodedToken = await adminAuth.verifyIdToken(token);
         const uid = decodedToken.uid;
 
-        console.log("Authenticated UID:", uid);
-
-        console.log("User message:", userMessage);
-console.log("USING CURRENT SERVER CODE");
 
 if (req.file && req.file.mimetype.startsWith("image/")) {
 
-    console.log("Sending image to vision model...");
+
 
     const imageBase64 = fs
         .readFileSync(req.file.path)
@@ -160,10 +145,8 @@ if (req.file && req.file.mimetype.startsWith("image/")) {
         ]
     });
 
-    console.log(
-    "Vision answer:",
-    imageResponse.choices[0].message.content
-);
+
+    console.log("VISION RESPONSE:", JSON.stringify(imageResponse, null, 2));
 
     deleteUploadedFile(req.file);
 
@@ -263,15 +246,7 @@ ${userMessage}
 
         });
 
-        console.log("Groq response:", response);
-        console.log(
-    "Executed tools:",
-    response.choices[0].message.executed_tools
-);
 
-        console.log("Groq response:", JSON.stringify(response, null, 2));
-
-       console.log("Deleting uploaded file:", req.file?.path);
 
 deleteUploadedFile(req.file);
 
