@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Judith AI</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+    <!-- Authentication Loading -->
+<div class="auth-loading" id="auth-loading">
+    <div class="ai-avatar">🤖</div>
+    <p>Loading Judith AI...</p>
+</div>
+
+
+<!-- Authentication -->
+<div class="auth-container" id="auth-container">
+
+    <div class="auth-box">
+
+        <div class="ai-avatar">🤖</div>
+
+        <h1>Welcome to Judith AI</h1>
+
+        <p>Sign in to continue</p>
+
+        <form id="login-form">
+
+            <input
+                type="email"
+                id="login-email"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="login-password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">
+                Sign In
+            </button>
+
+        </form>
+
+
+        <form id="signup-form" style="display: none;">
+
+            <input
+                type="email"
+                id="signup-email"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="signup-password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <button id="google-login">
+            Continue with Google
+        </button>
+
+
+        <p>
+            Don't have an account?
+
+            <button type="button" id="show-signup">
+                Create account
+            </button>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Chat Application -->
+<div class="chat-container">
+
+    <!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+
+    <button id="new-chat-button">
+        + New Chat
+    </button>
+
+    <div class="conversation-list" id="conversation-list">
+        <!-- Previous conversations will appear here -->
+    </div>
+
+    <a
+        href="mailto:chinnyjudith04@gmail.com"
+        class="contact-button"
+    >
+        📧 Contact Us
+    </a>
+
+</aside>
+
+
+    <!-- Main Chat Area -->
+    <div class="chat-main">
+
+        <!-- Chat Header -->
+        <header class="chat-header">
+
+            <div class="ai-info">
+
+                <div class="ai-avatar">
+                    🤖
+                </div>
+
+                <div>
+                    <h2>Judith AI</h2>
+                    <p>AI Assistant</p>
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <div class="online-status">
+                    <span></span>
+                </div>
+
+                <button id="theme-toggle" title="Toggle dark mode">
+                        🌙
+                    </button>
+
+                <button id="logout-button">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Chat Messages -->
+        <main class="chat-messages">
+
+            <div class="message ai-message">
+
+                <div class="message-avatar">
+                    🤖
+                </div>
+
+                <div class="message-content">
+
+                    <p>Hello! 👋</p>
+
+                    <p>
+                        I'm Judith AI. How can I help you today?
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <div id="file-preview"></div>
+
+        <!-- Chat Input -->
+        <form class="chat-input">
+
+            <input
+                type="text"
+                placeholder="Ask me anything..."
+            >
+
+            <button
+        id="file-button"
+        type="button"
+        title="Attach a file"
+    >
+        📎
+    </button>
+
+            <button type="submit">
+                ➤
+            </button>
+
+        </form>
+
+        <input
+    type="file"
+    id="file-input"
+    accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,image/*"
+    hidden
+>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+<script type="module" src="firebase-config.js"></script>
+<script type="module" src="script.js"></script>
+
+
+</body>
+</html>
