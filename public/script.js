@@ -233,7 +233,7 @@ chatForm.addEventListener("submit", function (event) {
         chatInput.value = "";
 
         showThinking();
-    sendMessageToServer(message);
+    sendMessageToServer(message, file);
 
 });
 
@@ -400,7 +400,7 @@ function scrollToBottom() {
 
 // }
 
-async function sendMessageToServer(message) {
+async function sendMessageToServer(message, file) {
     console.log("Sending message to backend:", message);
 
     try {
@@ -411,7 +411,6 @@ async function sendMessageToServer(message) {
             return;
         }
 
-        const file = fileInput.files[0];
 
         console.log("File being sent:", file);
 
